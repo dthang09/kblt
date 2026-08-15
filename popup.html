@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>CCCD OCR Setup</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <img src="icon.png" alt="Logo" class="logo">
+      <div class="header-text">
+        <h1>CCCD Auto-Fill</h1>
+        <p>Phiên bản 1.0</p>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Welcome status card -->
+      <div class="status-card" id="status-card">
+        <div class="status-indicator" id="status-indicator"></div>
+        <span id="status-text">Đang kiểm tra cấu hình...</span>
+      </div>
+
+      <!-- Config Form -->
+      <div class="form-group">
+        <label for="api-key">Gemini API Key</label>
+        <div class="input-wrapper">
+          <input type="password" id="api-key" placeholder="Nhập khóa AIzaSy...">
+          <button type="button" id="btn-toggle-key" class="toggle-btn">Hiện</button>
+        </div>
+        <p class="help-text">
+          Lấy API Key miễn phí tại <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>.
+        </p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col">
+          <label for="default-room">Số phòng mặc định</label>
+          <input type="text" id="default-room" placeholder="ví dụ: 101">
+        </div>
+        <div class="form-group col">
+          <label for="default-days">Số ngày ở mặc định</label>
+          <input type="number" id="default-days" min="1" value="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="default-reason">Lý do mặc định</label>
+        <select id="default-reason">
+          <option value="Du lịch, nghỉ dưỡng">Du lịch, nghỉ dưỡng</option>
+          <option value="Thăm nhân thân">Thăm nhân thân</option>
+          <option value="Lao động, làm việc">Lao động, làm việc</option>
+          <option value="Khám chữa bệnh">Khám chữa bệnh</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <button id="btn-save" class="btn-primary">Lưu cấu hình</button>
+    </main>
+
+    <footer class="popup-footer">
+      <p>Mở trang web khai báo lưu trú của Bộ Công An, bảng điều khiển sẽ tự động xuất hiện ở góc phải màn hình.</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

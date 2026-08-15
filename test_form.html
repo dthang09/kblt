@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Mô Phỏng Cổng Dịch Vụ Công - Lưu Trú</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 40px auto;
+      max-width: 900px;
+      padding: 20px;
+      color: #374151;
+    }
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    h2 {
+      color: #065f46;
+      border-bottom: 2px solid #059669;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+    label {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    label span {
+      color: red;
+    }
+    input[type="text"], input[type="number"], select {
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    
+    /* Simulated Custom Dropdown wrapper (like Element UI) */
+    .custom-select-wrapper {
+      position: relative;
+    }
+    .custom-select-trigger {
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .custom-options-list {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .custom-options-list li {
+      padding: 10px;
+      cursor: pointer;
+    }
+    .custom-options-list li:hover {
+      background-color: #f3f4f6;
+      color: #059669;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      grid-column: span 2;
+    }
+    .btn-submit {
+      background-color: #059669;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.2s;
+    }
+    .btn-submit:hover {
+      background-color: #047857;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Thông báo lưu trú cho công dân Việt Nam (MÔ PHỎNG TESTING)</h2>
+    
+    <div class="form-grid">
+      <!-- Số giấy tờ -->
+      <div class="form-group">
+        <label>Số giấy tờ <span>*</span></label>
+        <input type="text" placeholder="Nhập số giấy tờ" id="so_giay_to">
+      </div>
+
+      <!-- Họ và tên -->
+      <div class="form-group">
+        <label>Họ và tên <span>*</span></label>
+        <input type="text" placeholder="Nhập họ và tên" id="ho_ten">
+      </div>
+
+      <!-- Ngày sinh -->
+      <div class="form-group">
+        <label>Ngày sinh <span>*</span></label>
+        <input type="text" placeholder="DD/MM/YYYY" id="ngay_sinh">
+      </div>
+
+      <!-- Giới tính (simulated custom dropdown) -->
+      <div class="form-group">
+        <label>Giới tính <span>*</span></label>
+        <div class="custom-select-wrapper el-select" id="gender-select-wrapper">
+          <input type="text" readonly class="custom-select-trigger" placeholder="Chọn giới tính" id="gender-trigger-input" style="width: 100%; box-sizing: border-box;">
+          <ul class="custom-options-list" id="gender-options">
+            <li class="el-select-dropdown__item">Nam</li>
+            <li class="el-select-dropdown__item">Nữ</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ngày đến -->
+      <div class="form-group">
+        <label>Ngày đến cơ sở lưu trú <span>*</span></label>
+        <input type="text" placeholder="DD/MM/YYYY" id="ngay_den">
+      </div>
+
+      <!-- Ngày đi -->
+      <div class="form-group">
+        <label>Ngày đi dự kiến <span>*</span></label>
+        <input type="text" placeholder="DD/MM/YYYY" id="ngay_di">
+      </div>
+
+      <!-- Số phòng -->
+      <div class="form-group">
+        <label>Số phòng/Số căn hộ <span>*</span></label>
+        <input type="text" placeholder="Nhập số phòng/số căn hộ" id="so_phong">
+      </div>
+
+      <!-- Lý do lưu trú (Simulated select) -->
+      <div class="form-group">
+        <label>Lý do lưu trú <span>*</span></label>
+        <select id="ly_do">
+          <option value="">Lý do lưu trú</option>
+          <option value="Du lịch, nghỉ dưỡng">Du lịch, nghỉ dưỡng</option>
+          <option value="Thăm thân nhân">Thăm thân nhân</option>
+          <option value="Lao động, làm việc">Lao động, làm việc</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <!-- Tỉnh thành phố -->
+      <div class="form-group">
+        <label>Tỉnh/thành phố <span>*</span></label>
+        <div class="custom-select-wrapper" id="province-select-wrapper">
+          <input type="text" readonly class="custom-select-trigger" placeholder="Chọn tỉnh/thành phố" id="province-trigger-input" style="width: 100%; box-sizing: border-box;">
+          <ul class="custom-options-list" id="province-options">
+            <li>Thành phố Hà Nội</li>
+            <li>Thành phố Hồ Chí Minh</li>
+            <li>Thành phố Đà Nẵng</li>
+            <li>Tỉnh Bà Rịa - Vũng Tàu</li>
+            <li>Tỉnh Khánh Hòa</li>
+            <li>Tỉnh Lâm Đồng</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phường xã -->
+      <div class="form-group">
+        <label>Phường/Xã/Đặc khu <span>*</span></label>
+        <div class="custom-select-wrapper" id="ward-select-wrapper">
+          <input type="text" readonly class="custom-select-trigger" placeholder="Chọn phường/xã/đặc khu" id="ward-trigger-input" style="width: 100%; box-sizing: border-box;">
+          <ul class="custom-options-list" id="ward-options">
+            <li>Phường Bến Nghé</li>
+            <li>Phường Bến Thành</li>
+            <li>Phường Lộc Thọ</li>
+            <li>Phường Mỹ An</li>
+            <li>Xã Lộc An</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Số điện thoại -->
+      <div class="form-group">
+        <label>Số điện thoại</label>
+        <input type="text" placeholder="Nhập số điện thoại" id="dien_thoai">
+      </div>
+
+      <!-- Địa chỉ chi tiết -->
+      <div class="form-group">
+        <label>Địa chỉ chi tiết</label>
+        <input type="text" placeholder="Nhập địa chỉ chi tiết" id="dia_chi_chi_tiet">
+      </div>
+
+      <!-- Cam kết -->
+      <div class="checkbox-group">
+        <input type="checkbox" id="cam_ket_checkbox">
+        <label for="cam_ket_checkbox">Tôi xin chịu trách nhiệm trước pháp luật về nội dung khai báo trên</label>
+      </div>
+    </div>
+
+    <button type="button" class="btn-submit" id="btn-save-declaration">Lưu thông tin</button>
+  </div>
+
+  <script>
+    // Simple script to toggle mock dropdowns
+    function setupMockDropdown(triggerId, optionsId) {
+      const trigger = document.getElementById(triggerId);
+      const options = document.getElementById(optionsId);
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // close other open ones
+        document.querySelectorAll('.custom-options-list').forEach(list => {
+          if (list !== options) list.style.display = 'none';
+        });
+        options.style.display = options.style.display === 'block' ? 'none' : 'block';
+      });
+
+      options.querySelectorAll('li').forEach(item => {
+        item.addEventListener('click', (e) => {
+          trigger.value = item.innerText;
+          options.style.display = 'none';
+          e.stopPropagation();
+        });
+      });
+    }
+
+    setupMockDropdown('gender-trigger-input', 'gender-options');
+    setupMockDropdown('province-trigger-input', 'province-options');
+    setupMockDropdown('ward-trigger-input', 'ward-options');
+
+    // Close options on document click
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.custom-options-list').forEach(list => {
+        list.style.display = 'none';
+      });
+    });
+
+    // Mock form submission alert
+    document.getElementById('btn-save-declaration').addEventListener('click', () => {
+      const checkbox = document.getElementById('cam_ket_checkbox');
+      if (!checkbox.checked) {
+        alert('Lỗi: Bạn cần check vào ô cam kết trách nhiệm trước pháp luật!');
+        return;
+      }
+      alert('Khai báo thành công!\nSố CCCD: ' + document.getElementById('so_giay_to').value + '\nHọ tên: ' + document.getElementById('ho_ten').value);
+    });
+  </script>
+</body>
+</html>

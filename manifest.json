@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "CCCD OCR & Auto-Fill Cổng Lưu Trú",
+  "version": "1.0",
+  "description": "Tự động trích xuất thông tin mặt trước CCCD bằng Gemini API và điền vào form khai báo lưu trú.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bocongan.gov.vn/*",
+        "*://*.ancu.gov.vn/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "file://*/*"
+      ],
+      "css": ["content.css"],
+      "js": ["xlsx.full.min.js", "content.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://*.bocongan.gov.vn/*",
+        "*://*.ancu.gov.vn/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "file://*/*"
+      ],
+      "js": ["main_bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "danh sách mẫu/Danh_Sach_Mau_VN.xlsx",
+        "danh sách mẫu/Danh_Sach_Mau_Nuoc_Ngoai.xml"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

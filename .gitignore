@@ -1,0 +1,7 @@
+# Local scratch and temporary files
+scratch/
+.gemini/
+*.zip
+*.crx
+.DS_Store
+Thumbs.db
